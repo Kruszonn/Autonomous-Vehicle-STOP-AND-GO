@@ -1,0 +1,6 @@
+# Pozwala programowi robota (bez sudo) sterować zieloną diodą ACT na płytce Raspberry Pi.
+# Instalacja:
+#   sudo cp 99-robot-led.rules /etc/udev/rules.d/
+#   sudo udevadm control --reload
+#   sudo udevadm trigger --action=change --subsystem-match=leds
+ACTION=="add|change", SUBSYSTEM=="leds", KERNEL=="ACT|led0", RUN+="/bin/chmod 0666 /sys%p/brightness /sys%p/trigger"

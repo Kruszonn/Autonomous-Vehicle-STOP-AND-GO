@@ -1,0 +1,7 @@
+# Na Raspberry Pi OS większość zależności instaluje się z apt (patrz deploy/install.sh):
+#   python3-opencv  python3-picamera2  python3-numpy
+# pigpio: demon budowany ze źródeł (https://github.com/joan2937/pigpio), moduł pigpio.py w src/
+#
+# Pakiety pip potrzebne tylko do wykresów (np. na laptopie albo w venv na Pi):
+matplotlib>=3.6
+numpy>=1.24

@@ -1,0 +1,21 @@
+[Unit]
+Description=Robot Stop and Go
+After=pigpiod.service
+Requires=pigpiod.service
+
+[Service]
+Type=simple
+# __USER__ i __SRC__ podmienia deploy/install.sh
+User=__USER__
+WorkingDirectory=__SRC__
+Environment=PYTHONUNBUFFERED=1
+ExecStartPre=/bin/sleep 5
+ExecStart=/usr/bin/python3 main.py --live --headless --stream 8080
+# Uruchamiane ZAWSZE po zakończeniu procesu (także po awarii): EN=0 i PWM=0
+ExecStopPost=/usr/local/bin/pigs w 22 0 w 27 0 w 23 0 w 24 0 p 12 0 p 13 0 p 18 0 p 19 0
+KillSignal=SIGTERM
+TimeoutStopSec=3
+Restart=no
+
+[Install]
+WantedBy=multi-user.target
